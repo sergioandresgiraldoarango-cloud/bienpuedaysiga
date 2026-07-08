@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bien Pueda y Siga — Lo bueno de aquí, hasta tu casa</title>
+<meta name="description" content="La tienda virtual que reúne lo mejor de los emprendedores del Eje Cafetero y lo lleva a tu puerta, contra entrega. ¿Eres emprendedor? Tú creas, nosotros vendemos.">
+<meta property="og:title" content="Bien Pueda y Siga">
+<meta property="og:description" content="Emprendimiento local y practicidad, hasta tu casa. Tú creas, nosotros vendemos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C05640'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='58' font-weight='700' text-anchor='middle' fill='%23FBF3E6'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --crema:#FBF3E6; --crema2:#F3E6CF;
+    --arcilla:#C05640; --arcilla-d:#A5442F;
+    --ambar:#E4A039;
+    --verde:#33513F; --verde-d:#263D2F;
+    --tinta:#3A2A1F; --gris:#7c6a5a; --blanco:#fff;
+    --radio:18px; --sombra:0 14px 44px rgba(58,42,31,.14); --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;font-weight:700;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;
+    border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-arcilla{background:var(--arcilla);color:#fff}
+  .btn-arcilla:hover{box-shadow:0 10px 26px rgba(192,86,64,.4)}
+  .btn-linea{border-color:var(--arcilla);color:var(--arcilla)}
+  .btn-linea:hover{background:rgba(192,86,64,.08)}
+  .btn-crema{background:var(--crema);color:var(--verde)}
+  .btn-crema:hover{box-shadow:0 10px 26px rgba(0,0,0,.18)}
+  .eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--arcilla)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(251,243,230,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(58,42,31,.08)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:baseline;gap:2px;font-family:Georgia,serif}
+  .brand b{font-size:1.25rem;color:var(--tinta);font-weight:700}
+  .brand .y{color:var(--arcilla)}
+  nav.menu{display:flex;gap:24px;align-items:center}
+  nav.menu a{font-size:.92rem;font-weight:600;color:var(--tinta);opacity:.85}
+  nav.menu a:hover{opacity:1;color:var(--arcilla)}
+  nav.menu .btn{padding:10px 20px;font-size:.9rem}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:80px 0 90px}
+  .hero:before{content:"";position:absolute;right:-160px;top:-120px;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle at center,rgba(228,160,57,.28),transparent 70%)}
+  .hero:after{content:"";position:absolute;left:-140px;bottom:-180px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle at center,rgba(192,86,64,.18),transparent 72%)}
+  .hero .wrap{position:relative;z-index:2;max-width:780px}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4rem);margin:16px 0 20px}
+  .hero h1 em{color:var(--arcilla);font-style:normal}
+  .hero p.lead{font-size:clamp(1.08rem,2.2vw,1.32rem);color:var(--gris);max-width:620px;margin-bottom:32px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .pills{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+  .pill{display:flex;align-items:center;gap:9px;background:var(--blanco);border:1px solid var(--crema2);
+    padding:11px 18px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:0 4px 14px rgba(58,42,31,.05)}
+  .pill .ic{font-size:1.15rem}
+
+  section{padding:76px 0}
+  .section-head{max-width:680px;margin-bottom:44px}
+  .section-head h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:10px 0 12px}
+  .section-head p{color:var(--gris);font-size:1.06rem}
+
+  /* QUÉ ES */
+  .quees{background:var(--blanco)}
+  .quees .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .qcard{background:var(--crema);border-radius:var(--radio);padding:28px 24px;border-top:4px solid var(--ambar)}
+  .qcard .ic{font-size:2rem;margin-bottom:10px}
+  .qcard h3{font-size:1.2rem;color:var(--verde);margin-bottom:6px}
+  .qcard p{color:var(--gris);font-size:.97rem}
+
+  /* PARA EMPRENDEDORES (sección verde) */
+  .makers{background:linear-gradient(160deg,var(--verde),var(--verde-d));color:var(--crema)}
+  .makers .eyebrow{color:var(--ambar)}
+  .makers h2{color:var(--crema);font-size:clamp(1.9rem,4vw,2.8rem);margin:12px 0 16px}
+  .makers h2 em{color:var(--ambar);font-style:normal}
+  .makers .intro{opacity:.92;max-width:640px;margin-bottom:34px;font-size:1.08rem}
+  .benes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:36px}
+  .bene{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:18px 20px}
+  .bene .ck{color:var(--ambar);font-size:1.2rem;flex-shrink:0;margin-top:1px}
+  .bene b{display:block;margin-bottom:2px}
+  .bene span{opacity:.85;font-size:.95rem}
+
+  /* CÓMO FUNCIONA */
+  .como{background:var(--crema)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .paso{text-align:center;padding:10px}
+  .paso .num{width:56px;height:56px;border-radius:50%;background:var(--arcilla);color:#fff;font-family:Georgia,serif;
+    font-size:1.5rem;font-weight:700;display:grid;place-items:center;margin:0 auto 16px}
+  .paso h3{font-size:1.15rem;margin-bottom:6px}
+  .paso p{color:var(--gris);font-size:.96rem}
+
+  /* CTA FINAL */
+  .cierre{background:var(--arcilla);color:#fff;text-align:center}
+  .cierre h2{color:#fff;font-size:clamp(1.8rem,3.8vw,2.5rem);margin-bottom:12px}
+  .cierre p{opacity:.94;max-width:560px;margin:0 auto 26px;font-size:1.05rem}
+
+  /* FOOTER */
+  footer{background:var(--tinta);color:rgba(251,243,230,.8);padding:40px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .brand b{color:var(--crema)} footer .brand .y{color:var(--ambar)}
+  footer a{color:var(--ambar)}
+  footer small{font-size:.82rem;opacity:.7;display:block;margin-top:6px}
+
+  @media(max-width:800px){
+    nav.menu a:not(.btn){display:none}
+    .quees .grid,.benes,.pasos{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Bien Pueda</b><span class="y">&nbsp;y Siga</span></a>
+    <nav class="menu">
+      <a href="#quees">Qué es</a>
+      <a href="#emprendedores">Para emprendedores</a>
+      <a href="#como">Cómo funciona</a>
+      <a class="btn btn-arcilla" href="#emprendedores">Vende con nosotros</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Tienda virtual · Manizales, Eje Cafetero</p>
+    <h1>Lo bueno de aquí, <em>hasta tu casa.</em></h1>
+    <p class="lead">Bien Pueda y Siga reúne lo mejor de los emprendedores del Eje Cafetero y lo lleva a tu puerta —
+      contra entrega. De todo lo útil, curado y con alma local.</p>
+    <div class="cta">
+      <a class="btn btn-arcilla" href="#emprendedores">Quiero vender con ustedes</a>
+      <a class="btn btn-linea" href="#como">Cómo funciona</a>
+    </div>
+    <div class="pills">
+      <span class="pill"><span class="ic">🏡</span> Emprendimiento local</span>
+      <span class="pill"><span class="ic">🛒</span> Práctico y curado</span>
+      <span class="pill"><span class="ic">🚚</span> Pago contra entrega</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section class="quees" id="quees">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Qué es</p>
+      <h2>Una tienda con foco… y con alma.</h2>
+      <p>Somos la vitrina que conecta a los que crean cosas buenas con las personas que las quieren en casa.
+        Lo mejor de lo local y lo práctico, en un solo lugar y a un clic.</p>
+    </div>
+    <div class="grid">
+      <div class="qcard">
+        <div class="ic">🤝</div>
+        <h3>Lo hecho aquí</h3>
+        <p>Productos de emprendedores del Eje Cafetero — comprar con nosotros es apoyar lo local.</p>
+      </div>
+      <div class="qcard">
+        <div class="ic">✨</div>
+        <h3>Curado, no "de todo"</h3>
+        <p>Una cacharrería con foco: seleccionamos lo útil, lo bueno y lo que vale la pena.</p>
+      </div>
+      <div class="qcard">
+        <div class="ic">📦</div>
+        <h3>Hasta tu puerta</h3>
+        <p>Entrega contra entrega: pides fácil y pagas cuando lo recibes. Sin complicaciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA EMPRENDEDORES -->
+<section class="makers" id="emprendedores">
+  <div class="wrap">
+    <p class="eyebrow">¿Eres emprendedor?</p>
+    <h2>Tú creas, <em>nosotros vendemos.</em></h2>
+    <p class="intro">Pon tu producto en nuestra vitrina. Nosotros conseguimos los clientes y hacemos el mercadeo;
+      tú solo despachas y recibes tu parte. Vende más — sin montar tienda ni pelear con anuncios.</p>
+    <div class="benes">
+      <div class="bene"><span class="ck">✓</span><div><b>Vitrina y clientes listos</b><span>Te damos audiencia y canal de venta desde el primer día.</span></div></div>
+      <div class="bene"><span class="ck">✓</span><div><b>Nosotros hacemos el marketing</b><span>Contenido, redes y anuncios corren por nuestra cuenta.</span></div></div>
+      <div class="bene"><span class="ck">✓</span><div><b>Entrega contra entrega</b><span>Llegamos a todo el país con el modelo que más confía la gente.</span></div></div>
+      <div class="bene"><span class="ck">✓</span><div><b>Tú despachas, tú cobras tu parte</b><span>Mantienes el control de tu producto y tu margen.</span></div></div>
+      <div class="bene"><span class="ck">✓</span><div><b>Cero costo de montar tienda</b><span>Sin plataformas, sin mensualidades, sin enredos técnicos.</span></div></div>
+      <div class="bene"><span class="ck">✓</span><div><b>Crece más allá de Manizales</b><span>Tu producto llega a clientes que solo no alcanzarías.</span></div></div>
+    </div>
+    <!-- TODO: cambiar a WhatsApp (wa.me/57XXXX) cuando Sergio defina el número -->
+    <a class="btn btn-crema" href="mailto:hola@bienpuedaysiga.com?subject=Quiero%20vender%20con%20Bien%20Pueda%20y%20Siga">Escríbenos</a>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="como" id="como">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Tres pasos, cero complicación.</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><h3>Nos muestras tu producto</h3><p>Nos cuentas qué haces y acordamos precio y tu comisión.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Lo promovemos y vendemos</h3><p>Ponemos la vitrina, el contenido y conseguimos los clientes.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Despachas y recibes tu parte</h3><p>Llega el pedido, tú lo envías y cobras lo que te corresponde.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre">
+  <div class="wrap">
+    <h2>¿Listo para que tu producto llegue más lejos?</h2>
+    <p>Sumemos tu emprendimiento a Bien Pueda y Siga. Cuéntanos qué haces y arrancamos.</p>
+    <a class="btn btn-crema" href="mailto:hola@bienpuedaysiga.com?subject=Quiero%20vender%20con%20Bien%20Pueda%20y%20Siga">Quiero vender con ustedes</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><b>Bien Pueda</b><span class="y">&nbsp;y Siga</span></a>
+      <small>Manizales, Caldas — Colombia · bienpuedaysiga.com</small>
+    </div>
+    <div style="text-align:right;font-size:.9rem">
+      <div>Escríbenos: <a href="mailto:hola@bienpuedaysiga.com">hola@bienpuedaysiga.com</a></div>
+      <small>© 2026 Bien Pueda y Siga. Todos los derechos reservados.</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
