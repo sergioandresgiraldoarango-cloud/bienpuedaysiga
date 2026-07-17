@@ -90,6 +90,23 @@
   .bene b{display:block;margin-bottom:2px}
   .bene span{opacity:.85;font-size:.95rem}
 
+  /* TIENDA */
+  .tienda{background:var(--crema)}
+  .prod-card{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:34px;align-items:center;background:var(--blanco);
+    border:1px solid var(--crema2);border-radius:var(--radio);padding:30px;box-shadow:var(--sombra)}
+  .prod-card .foto{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:var(--crema)}
+  .prod-card .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .prod-card .off{position:absolute;top:12px;left:12px;background:var(--arcilla);color:#fff;font-weight:700;
+    font-size:.85rem;padding:7px 12px;border-radius:999px}
+  .prod-card h3{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:8px}
+  .prod-card .desc{color:var(--gris);margin-bottom:16px}
+  .prod-price{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  .prod-price .now{font-family:Georgia,serif;font-size:2.1rem;font-weight:700;color:var(--verde)}
+  .prod-price .was{font-size:1.05rem;color:var(--gris);text-decoration:line-through}
+  .prod-note{color:var(--gris);font-size:.94rem;margin-bottom:20px}
+  .prod-note b{color:var(--verde)}
+  @media(max-width:800px){.prod-card{grid-template-columns:1fr;padding:22px}}
+
   /* CÓMO FUNCIONA */
   .como{background:var(--crema)}
   .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -125,6 +142,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><b>Bien Pueda</b><span class="y">&nbsp;y Siga</span></a>
     <nav class="menu">
+      <a href="#tienda">Tienda</a>
       <a href="#quees">Qué es</a>
       <a href="#emprendedores">Para emprendedores</a>
       <a href="#como">Cómo funciona</a>
@@ -141,8 +159,8 @@
     <p class="lead">Bien Pueda y Siga reúne lo mejor de los emprendedores del Eje Cafetero y lo lleva a tu puerta —
       contra entrega. De todo lo útil, curado y con alma local.</p>
     <div class="cta">
-      <a class="btn btn-arcilla" href="#emprendedores">Quiero vender con ustedes</a>
-      <a class="btn btn-linea" href="#como">Cómo funciona</a>
+      <a class="btn btn-arcilla" href="#tienda">🛒 Ver la tienda</a>
+      <a class="btn btn-linea" href="#emprendedores">Quiero vender con ustedes</a>
     </div>
     <div class="pills">
       <span class="pill"><span class="ic">🏡</span> Emprendimiento local</span>
@@ -176,6 +194,34 @@
         <div class="ic">📦</div>
         <h3>Hasta tu puerta</h3>
         <p>Entrega contra entrega: pides fácil y pagas cuando lo recibes. Sin complicaciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<section class="tienda" id="tienda">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">La tienda</p>
+      <h2>El destacado de la semana.</h2>
+      <p>Curamos poco y bueno. Este es el producto que estamos llevando hasta tu puerta — envío gratis y pagas al recibir.</p>
+    </div>
+    <div class="prod-card">
+      <a class="foto" href="producto-organizador.html">
+        <img src="img/organizador-1.jpg" alt="Organizador Giratorio 360° para especias y condimentos" loading="lazy">
+        <span class="off">-27%</span>
+      </a>
+      <div>
+        <p class="eyebrow">Cocina · Organización</p>
+        <h3>Organizador Giratorio 360°</h3>
+        <p class="desc">Adiós al desorden de los condimentos: 6 frascos con tapas dosificadoras en una base que gira suave. El favorito de las cocinas pequeñas.</p>
+        <div class="prod-price">
+          <span class="now">$79.900</span>
+          <span class="was">$109.900</span>
+        </div>
+        <p class="prod-note"><b>Envío GRATIS</b> a todo el país · <b>Pagas al recibir</b> 🚚</p>
+        <a class="btn btn-arcilla" href="producto-organizador.html">Lo quiero — ver producto</a>
       </div>
     </div>
   </div>
