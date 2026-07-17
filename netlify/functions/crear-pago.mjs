@@ -123,7 +123,6 @@ export default async (req) => {
       ${filas}
       <p style="font-size:18px"><b>TOTAL: ${fmt(total)}</b></p>`;
     let enviado = false;
-    let detalle = null; // diagnóstico temporal de configuración (sin secretos)
     try {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -136,20 +135,14 @@ export default async (req) => {
         }),
       });
       enviado = r.ok;
-      if (!r.ok) {
-        detalle = (await r.text()).slice(0, 300);
-        console.error("Resend respondió", r.status, detalle);
-      }
+      // El motivo queda en los logs de la función (Netlify → Logs), nunca en la respuesta pública.
+      if (!r.ok) console.error("Resend respondió", r.status, (await r.text()).slice(0, 300));
     } catch (e) {
-      detalle = e.message;
       console.error("Aviso de pedido no enviado:", e.message);
     }
     if (!enviado) {
       // Sin registro del pedido NO se ofrece el pago (evita pedidos fantasma).
-      return json(
-        { error: "No pudimos registrar tu pedido. Inténtalo de nuevo o escríbenos por WhatsApp.", detalle },
-        502
-      );
+      return json({ error: "No pudimos registrar tu pedido. Inténtalo de nuevo o escríbenos por WhatsApp." }, 502);
     }
   }
 
