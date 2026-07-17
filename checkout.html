@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagar — Bien Pueda y Siga</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C05640'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='58' font-weight='700' text-anchor='middle' fill='%23FBF3E6'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tienda.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Bien Pueda</b><span class="y">&nbsp;y Siga</span></a>
+    <nav class="menu">
+      <a class="ocultable" href="naturales.html">Naturales</a>
+      <a class="ocultable" href="vegano.html">Vegano</a>
+    </nav>
+  </div>
+</header>
+
+<section class="s-hero" style="padding-bottom:8px">
+  <div class="wrap">
+    <p class="eyebrow">Checkout</p>
+    <h1>Ya casi es <em>tuyo.</em></h1>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="co-grid" id="co-contenido">
+    <div class="co-card" id="co-form-card">
+      <h2>Tus datos de entrega</h2>
+      <form id="co-form" autocomplete="on">
+        <div class="co-campo"><label for="f-nombre">Nombre completo *</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+        <div class="co-2col">
+          <div class="co-campo"><label for="f-celular">Celular (WhatsApp) *</label><input id="f-celular" name="celular" required inputmode="tel" autocomplete="tel"></div>
+          <div class="co-campo"><label for="f-email">Correo *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="co-campo"><label for="f-direccion">Dirección de entrega *</label><input id="f-direccion" name="direccion" required autocomplete="street-address"></div>
+        <div class="co-2col">
+          <div class="co-campo"><label for="f-ciudad">Ciudad *</label><input id="f-ciudad" name="ciudad" required autocomplete="address-level2"></div>
+          <div class="co-campo"><label for="f-departamento">Departamento *</label><input id="f-departamento" name="departamento" required autocomplete="address-level1"></div>
+        </div>
+        <div class="co-campo"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" placeholder="Barrio, referencias, horario…"></textarea></div>
+      </form>
+      <p class="co-aviso">🔒 El pago se procesa con <b>Bold</b> (tarjetas, PSE, Nequi). Nosotros nunca vemos los datos de tu tarjeta.</p>
+    </div>
+
+    <div class="co-card">
+      <h2>Tu pedido</h2>
+      <div id="co-resumen"></div>
+      <button id="pagar-btn" class="btn btn-arcilla" type="button">Continuar al pago seguro</button>
+      <div id="bold-embed"></div>
+      <p class="co-error" id="co-error"></p>
+      <p class="co-aviso">Cada aliado despacha tu pedido directo desde su bodega. Te avisamos por correo y WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/tienda.js"></script>
+<script>
+(async function () {
+  await BPYS.cargarCatalogos();
+  const fmt = BPYS.fmt;
+  const cont = document.getElementById("co-resumen");
+  const errEl = document.getElementById("co-error");
+  const btn = document.getElementById("pagar-btn");
+
+  function pintar() {
+    const r = BPYS.resumen();
+    if (!r.items.length) {
+      document.getElementById("co-contenido").innerHTML =
+        '<div class="co-card" style="grid-column:1/-1;text-align:center;padding:50px 24px">' +
+        '<h2>Tu carrito está vacío</h2><p style="color:var(--gris);margin:10px 0 20px">Bien pueda, mire a ver qué le gusta.</p>' +
+        '<a class="btn btn-arcilla" href="naturales.html">Ver naturales</a> <a class="btn btn-linea" href="vegano.html">Ver vegano</a></div>';
+      return null;
+    }
+    let html = "", total = 0, envioPendiente = false;
+    for (const g of Object.values(r.porProveedor)) {
+      html += `<p class="cart-prov" style="margin-top:10px">${g.nombre}</p>`;
+      for (const it of g.items) {
+        html += `<div class="co-linea"><span>${it.qty} × ${it.nombre}</span><span>${fmt(it.precio * it.qty)}</span></div>`;
+      }
+      total += g.subtotal;
+      if (g.envioGratis) {
+        html += `<div class="co-linea" style="color:var(--verde);font-weight:600"><span>Envío</span><span>GRATIS 🚚</span></div>`;
+      } else {
+        envioPendiente = true;
+        html += `<div class="co-linea" style="color:var(--gris)"><span>Envío (pedido menor a ${fmt(g.umbral)})</span><span>se cobra aparte*</span></div>`;
+      }
+    }
+    html += `<div class="co-linea total"><span>Total a pagar hoy</span><b>${fmt(total)}</b></div>`;
+    if (envioPendiente) {
+      html += `<p class="co-aviso">*Tu pedido no alcanza el envío gratis de ese aliado: te contactamos por WhatsApp con el valor exacto del flete antes de despachar. Tip: completa ${""}el mínimo y va gratis 😉</p>`;
+    }
+    cont.innerHTML = html;
+    return { total };
+  }
+
+  const estado = pintar();
+  document.addEventListener("bpys:carrito", pintar);
+  if (!estado) return;
+
+  btn.addEventListener("click", async () => {
+    errEl.style.display = "none";
+    const form = document.getElementById("co-form");
+    if (!form.reportValidity()) return;
+    btn.disabled = true;
+    btn.textContent = "Preparando pago…";
+    try {
+      const cliente = Object.fromEntries(new FormData(form).entries());
+      const items = BPYS.leerCarrito().map(({ slug, qty }) => ({ slug, qty }));
+      const res = await fetch("/.netlify/functions/crear-pago", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items, cliente }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "No se pudo preparar el pago.");
+
+      // Inyecta el botón oficial de Bold con la firma generada en el servidor.
+      const s = document.createElement("script");
+      s.src = "https://checkout.bold.co/library/boldPaymentButton.js";
+      s.setAttribute("data-bold-button", "dark-L");
+      s.setAttribute("data-api-key", data.apiKey);
+      s.setAttribute("data-order-id", data.orderId);
+      s.setAttribute("data-amount", String(data.amount));
+      s.setAttribute("data-currency", data.currency);
+      s.setAttribute("data-integrity-signature", data.signature);
+      s.setAttribute("data-description", data.descripcion);
+      s.setAttribute("data-redirection-url", data.redirectionUrl);
+      s.setAttribute("data-customer-data", JSON.stringify({ email: cliente.email, fullName: cliente.nombre, phone: cliente.celular }));
+      const holder = document.getElementById("bold-embed");
+      holder.innerHTML = "";
+      holder.appendChild(s);
+      btn.style.display = "none";
+      localStorage.setItem("bpys-ultimo-pedido", data.orderId);
+    } catch (e) {
+      errEl.textContent = e.message + " Si sigue fallando, escríbenos por WhatsApp y lo resolvemos.";
+      errEl.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Continuar al pago seguro";
+    }
+  });
+})();
+</script>
+</body>
+</html>

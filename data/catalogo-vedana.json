@@ -1,0 +1,133 @@
+{
+  "proveedor": "Vedana — Comida Vegana Sin Gluten",
+  "web": "https://www.vedanavegana.com",
+  "actualizado": "2026-07-17",
+  "envio": {
+    "gratisDesde": 130000,
+    "nota": "Envío gratis en pedidos superiores a $130.000; por debajo, el cliente paga el flete. Cobertura nacional."
+  },
+  "nota_precios": "Precio público final según listado Vedana (17-jul-2026).",
+  "productos": [
+    {
+      "slug": "hamburguesa-de-lenteja-x5",
+      "nombre": "Hamburguesa de Lenteja x 5 Und",
+      "presentacion": "550 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 19500,
+      "iva": null,
+      "descripcion": "Hamburguesas de lenteja, 100% vegetales, sin gluten ni soya. Proteína de granos ancestrales.",
+      "dosificacion": null,
+      "img": "img/vedana/hamburguesa-de-lenteja-x5.jpg"
+    },
+    {
+      "slug": "hamburguesa-de-garbanzo-x5",
+      "nombre": "Hamburguesa de Garbanzo x 5 Und",
+      "presentacion": "550 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 19500,
+      "iva": null,
+      "descripcion": "Hamburguesas de garbanzo, 100% vegetales, sin gluten ni soya. Sabor casero y textura real.",
+      "dosificacion": null,
+      "img": "img/vedana/hamburguesa-de-garbanzo-x5.jpg"
+    },
+    {
+      "slug": "hamburguesa-mixta-x5",
+      "nombre": "Hamburguesa Mixta x 5 Und",
+      "presentacion": "550 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 19500,
+      "iva": null,
+      "descripcion": "Hamburguesas mixtas de lenteja y garbanzo, sin gluten ni soya. Lo mejor de los dos granos.",
+      "dosificacion": null,
+      "img": "img/vedana/hamburguesa-mixta-x5.jpg"
+    },
+    {
+      "slug": "masa-lenteja",
+      "nombre": "Masa de Lenteja",
+      "presentacion": "500 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 15500,
+      "iva": null,
+      "descripcion": "Masa de lenteja lista para darle tu forma: hamburguesas, albóndigas o lo que se te ocurra.",
+      "dosificacion": null,
+      "img": "img/vedana/masa-lenteja.jpg"
+    },
+    {
+      "slug": "masa-garbanzo",
+      "nombre": "Masa de Garbanzo",
+      "presentacion": "500 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 15500,
+      "iva": null,
+      "descripcion": "Masa de garbanzo versátil para cocinar a tu manera, sin gluten ni soya.",
+      "dosificacion": null,
+      "img": "img/vedana/masa-garbanzo.jpg"
+    },
+    {
+      "slug": "masa-mixta",
+      "nombre": "Masa Mixta",
+      "presentacion": "500 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 15500,
+      "iva": null,
+      "descripcion": "Masa mixta de lenteja y garbanzo para tus preparaciones veganas favoritas.",
+      "dosificacion": null,
+      "img": "img/vedana/masa-mixta.jpg"
+    },
+    {
+      "slug": "chorizo-x8",
+      "nombre": "Chorizo Vegetal x 8 Und",
+      "presentacion": "400 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 22500,
+      "iva": null,
+      "descripcion": "Chorizo 100% vegetal, sin gluten ni soya. Para el asado, el desayuno o el antojo.",
+      "dosificacion": null,
+      "img": "img/vedana/chorizo-x8.jpg"
+    },
+    {
+      "slug": "jamon-x5",
+      "nombre": "Jamón Vegetal x 5 Und",
+      "presentacion": "390 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 19500,
+      "iva": null,
+      "descripcion": "Jamón vegetal en tajadas, sin gluten ni soya. Perfecto para sánduches y picadas.",
+      "dosificacion": null,
+      "img": "img/vedana/jamon-x5.jpg"
+    },
+    {
+      "slug": "falafel-nuggets-x20",
+      "nombre": "Falafel / Nuggets x 20 Und",
+      "presentacion": "400 gr",
+      "categoria": "Proteína vegetal",
+      "precio": 18000,
+      "iva": null,
+      "descripcion": "Falafel tipo nugget, 20 unidades listas para hornear o freír. Snack vegano sin gluten.",
+      "dosificacion": null,
+      "img": "img/vedana/falafel-nuggets-x20.jpg"
+    },
+    {
+      "slug": "granola",
+      "nombre": "Granola Vedana",
+      "presentacion": "250 gr",
+      "categoria": "Despensa",
+      "precio": 22500,
+      "iva": null,
+      "descripcion": "Granola artesanal con granos y frutos seleccionados. Desayunos y snacks con energía real.",
+      "dosificacion": null,
+      "img": "img/vedana/granola.jpg"
+    },
+    {
+      "slug": "nueces-x-barra",
+      "nombre": "Barra de Nueces",
+      "presentacion": "40 gr",
+      "categoria": "Despensa",
+      "precio": 5400,
+      "iva": null,
+      "descripcion": "Barra de nueces para llevar: snack natural, práctico y sin gluten.",
+      "dosificacion": null,
+      "img": "img/vedana/nueces-x-barra.jpg"
+    }
+  ]
+}

@@ -3,6 +3,11 @@
   publish = "."
   command = ""
 
+# Funciones serverless (checkout Bold + registro de pedidos).
+# Secretos SOLO en variables de entorno de Netlify: BOLD_IDENTITY, BOLD_SECRET, RESEND_API_KEY, PEDIDOS_EMAIL_BPYS.
+[functions]
+  directory = "netlify/functions"
+
 [[headers]]
   for = "/*"
   [headers.values]

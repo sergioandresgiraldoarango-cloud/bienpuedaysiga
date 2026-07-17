@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Gracias! — Bien Pueda y Siga</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C05640'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='58' font-weight='700' text-anchor='middle' fill='%23FBF3E6'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tienda.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Bien Pueda</b><span class="y">&nbsp;y Siga</span></a>
+  </div>
+</header>
+
+<section class="s-hero" style="text-align:center;padding:70px 0">
+  <div class="wrap" style="max-width:560px">
+    <p class="eyebrow">Pedido recibido</p>
+    <h1 id="g-titulo">¡Gracias! <em>Ya casi está en camino.</em></h1>
+    <p class="lead" id="g-texto" style="margin:14px auto 26px">
+      Estamos confirmando tu pago. En cuanto quede aprobado, tu pedido entra a despacho
+      y te avisamos por correo y WhatsApp.
+    </p>
+    <p style="color:var(--gris);font-size:.9rem;margin-bottom:26px" id="g-orden"></p>
+    <a class="btn btn-arcilla" href="index.html">Volver a la tienda</a>
+    <a class="btn btn-linea" href="https://wa.me/573154701001?text=Hola%2C%20acabo%20de%20hacer%20un%20pedido%20en%20BPYS" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  </div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const orden = q.get("bold-order-id") || localStorage.getItem("bpys-ultimo-pedido");
+  const estado = (q.get("bold-tx-status") || "").toLowerCase();
+  if (orden) document.getElementById("g-orden").textContent = "Nº de pedido: " + orden;
+  if (estado === "approved") {
+    document.getElementById("g-texto").textContent =
+      "¡Pago aprobado! Tu pedido entra a despacho. Te escribimos por correo y WhatsApp con la guía de envío.";
+    try { localStorage.removeItem("bpys-carrito-v1"); } catch (e) {}
+  } else if (estado === "rejected" || estado === "failed") {
+    document.getElementById("g-titulo").innerHTML = "Tu pago <em>no se completó.</em>";
+    document.getElementById("g-texto").textContent =
+      "No te preocupes: tu carrito sigue guardado. Puedes intentar de nuevo o escribirnos por WhatsApp y lo resolvemos juntos.";
+  }
+</script>
+</body>
+</html>
