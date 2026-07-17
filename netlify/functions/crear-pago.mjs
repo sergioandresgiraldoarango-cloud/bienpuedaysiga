@@ -34,11 +34,18 @@ export default async (req) => {
 
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
+  // Diagnóstico fail-closed: reporta qué CLAVES faltan (nunca valores) para poder
+  // configurar sin adivinar. Mismo patrón del generador del dashboard.
+  const requeridas = ["BOLD_IDENTITY", "BOLD_SECRET", "RESEND_API_KEY", "PEDIDOS_EMAIL_BPYS"];
+  const faltan = requeridas.filter((k) => !process.env[k]);
+  if (faltan.length) {
+    return json(
+      { error: "Pagos en configuración. Escríbenos por WhatsApp y tomamos tu pedido.", faltan },
+      503
+    );
+  }
   const identity = process.env.BOLD_IDENTITY;
   const secret = process.env.BOLD_SECRET;
-  if (!identity || !secret) {
-    return json({ error: "Pagos en configuración. Escríbenos por WhatsApp y tomamos tu pedido." }, 503);
-  }
 
   let body;
   try { body = await req.json(); } catch { return json({ error: "Solicitud inválida" }, 400); }
@@ -100,9 +107,6 @@ export default async (req) => {
   // Bold solo registra monto+referencia — sin este correo, un pago quedaría sin dirección
   // ni productos (pedido fantasma). El correo al ALIADO lo reenvía Sergio tras verificar
   // el pago en Bold (v1); la automatización total llega con el webhook.
-  if (!process.env.RESEND_API_KEY || !process.env.PEDIDOS_EMAIL_BPYS) {
-    return json({ error: "Pagos en configuración. Escríbenos por WhatsApp y tomamos tu pedido." }, 503);
-  }
   {
     const filas = Object.entries(grupos)
       .map(([prov, g]) =>
