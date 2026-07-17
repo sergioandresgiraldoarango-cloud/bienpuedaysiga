@@ -96,9 +96,14 @@ export default async (req) => {
   const currency = "COP";
   const signature = createHash("sha256").update(`${orderId}${amount}${currency}${secret}`).digest("hex");
 
-  // Aviso interno a BPYS (no bloquea el pago si falla). El correo al ALIADO lo reenvía
-  // Sergio tras verificar el pago en Bold (v1); la automatización total llega con el webhook.
-  if (process.env.RESEND_API_KEY && process.env.PEDIDOS_EMAIL_BPYS) {
+  // El correo interno con el detalle del pedido es OBLIGATORIO antes de ofrecer el pago:
+  // Bold solo registra monto+referencia — sin este correo, un pago quedaría sin dirección
+  // ni productos (pedido fantasma). El correo al ALIADO lo reenvía Sergio tras verificar
+  // el pago en Bold (v1); la automatización total llega con el webhook.
+  if (!process.env.RESEND_API_KEY || !process.env.PEDIDOS_EMAIL_BPYS) {
+    return json({ error: "Pagos en configuración. Escríbenos por WhatsApp y tomamos tu pedido." }, 503);
+  }
+  {
     const filas = Object.entries(grupos)
       .map(([prov, g]) =>
         `<h3 style="margin:14px 0 4px">${prov === "positive" ? "Positive Market (naturales)" : "Vedana (vegano)"}</h3>` +
@@ -113,8 +118,9 @@ export default async (req) => {
       ${cliente.notas ? `<b>Notas:</b> ${cliente.notas}` : ""}</p>
       ${filas}
       <p style="font-size:18px"><b>TOTAL: ${fmt(total)}</b></p>`;
+    let enviado = false;
     try {
-      await fetch("https://api.resend.com/emails", {
+      const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -124,8 +130,14 @@ export default async (req) => {
           html,
         }),
       });
+      enviado = r.ok;
+      if (!r.ok) console.error("Resend respondió", r.status, await r.text());
     } catch (e) {
       console.error("Aviso de pedido no enviado:", e.message);
+    }
+    if (!enviado) {
+      // Sin registro del pedido NO se ofrece el pago (evita pedidos fantasma).
+      return json({ error: "No pudimos registrar tu pedido. Inténtalo de nuevo o escríbenos por WhatsApp." }, 502);
     }
   }
 
