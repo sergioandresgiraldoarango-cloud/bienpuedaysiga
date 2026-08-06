@@ -171,8 +171,8 @@ const BPYS = (() => {
     cont.innerHTML = lista
       .map(
         (p) => `<article class="prod">
-        <button class="p-foto" onclick="BPYS.verDetalle('${p.slug}')" aria-label="Ver ${p.nombre}">
-          <img src="${p.img}" alt="${p.nombre}" loading="lazy" onerror="this.parentElement.classList.add('sin-foto')">
+        <button class="p-foto${p.img ? "" : " sin-foto"}" onclick="BPYS.verDetalle('${p.slug}')" aria-label="Ver ${p.nombre}">
+          ${p.img ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy" onerror="this.parentElement.classList.add('sin-foto')">` : ""}
         </button>
         <div class="p-body">
           <p class="p-cat">${p.categoria}</p>
@@ -200,7 +200,7 @@ const BPYS = (() => {
     }
     m.innerHTML = `<div class="modal-card">
       <button class="m-cerrar" aria-label="Cerrar" onclick="document.getElementById('bpys-modal').classList.remove('open')">✕</button>
-      <img src="${p.img}" alt="${p.nombre}" onerror="this.style.display='none'">
+      ${p.img ? `<img src="${p.img}" alt="${p.nombre}" onerror="this.style.display='none'">` : ""}
       <p class="p-cat">${p.categoria} · ${p.presentacion || ""}</p>
       <h3>${p.nombre}</h3>
       <p class="m-desc">${p.descripcion || ""}</p>
